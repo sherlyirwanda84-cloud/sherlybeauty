@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SherlyBeauty</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI';
+}
+
+body {
+  background: #fff0f5;
+  color: #4a044e;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #ec4899;
+  color: white;
+}
+
+nav h1 {
+  font-weight: bold;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.hero h2 {
+  font-size: 35px;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #831843;
+}
+
+/* PRODUK */
+.products {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  width: 220px;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  background: #ec4899;
+  border: none;
+  padding: 10px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* CART */
+.cart {
+  margin: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>💄 SherlyBeauty</h1>
+  <div>🛒</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Be Your Own Beauty 💖</h2>
+  <p>Kosmetik terbaik untuk tampilan lebih percaya diri</p>
+</div>
+
+<!-- PRODUK -->
+<div class="products">
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Lipstick Matte</h3>
+<p>Rp 75.000</p>
+<button onclick="tambah('Lipstick Matte',75000)">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Foundation Glow</h3>
+<p>Rp 120.000</p>
+<button onclick="tambah('Foundation Glow',120000)">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Serum Wajah</h3>
+<p>Rp 95.000</p>
+<button onclick="tambah('Serum Wajah',95000)">Beli</button>
+</div>
+
+</div>
+
+<!-- CART -->
+<div class="cart">
+<h2>Keranjang</h2>
+<ul id="list"></ul>
+<p>Total: Rp <span id="total">0</span></p>
+</div>
+
+<script>
+let total = 0;
+
+function tambah(nama, harga){
+  let li = document.createElement("li");
+  li.innerText = nama + " - Rp " + harga;
+  document.getElementById("list").appendChild(li);
+
+  total += harga;
+  document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
